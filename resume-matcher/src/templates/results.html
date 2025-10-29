@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Resume Matcher Results</title>
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+    <div class="results-container">
+        <h1>Resume Matching Results</h1>
+        <div class="results">
+            {% if matches %}
+                <h2>Matched Job Descriptions:</h2>
+                <ul>
+                    {% for match in matches %}
+                        <li>{{ match.title }} - {{ match.company }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No matches found. Please try again with a different resume.</p>
+            {% endif %}
+        </div>
+        <a href="{{ url_for('index') }}">Back to Upload</a>
+    </div>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* styles.css */
+
+/* Reset some default styles */
+/* styles.css - Materialize theme customizations */
+
+/* Page background and base font */
+body {
+    font-family: 'Roboto', 'Helvetica', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #263238;
+}
+
+/* File drop area */
+.file-drop {
+    background: #ffffff;
+    border: 2px dashed #e0e7ef;
+    padding: 28px 18px;
+    border-radius: 8px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.file-drop.dragover {
+    border-color: #42a5f5;
+    box-shadow: 0 6px 18px rgba(33,150,243,0.12);
+}
+
+.file-drop p { margin: 4px 0; }
+
+/* keywords chips container */
+.keyword-list { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { background:#e8f0ff; color:#0d47a1; }
+
+/* Summary styles */
+#match-summary { margin-top:0; margin-bottom:6px; }
+#summary-text { margin-top:0; }
+
+/* Percentage ring container (centers SVG) */
+#percent-ring { display:flex; align-items:center; justify-content:center; }
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+    .brand-logo { font-size: 1rem !important; }
+}
+
+/* Small helpers */
+.small { font-size: 0.9rem; }
+
+/* Keep Materialize overrides minimal */

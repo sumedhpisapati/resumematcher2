@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}AI Resume Matcher - Upload{% endblock %}
+
+{% block content %}
+<div class="row">
+	<div class="col s12 m8 offset-m2">
+		<div class="card">
+			<div class="card-content">
+				<span class="card-title">Upload Resume & Job Description</span>
+
+				<form id="upload-form">
+					<div id="drop-area" class="file-drop z-depth-1">
+						<p class="center-align grey-text">Drag & drop a resume here, or</p>
+						<div class="center-align">
+							<a class="waves-effect waves-light btn" id="choose-file-btn">Choose File</a>
+						</div>
+						<input type="file" id="resume-input" name="resume" accept=".pdf,.docx" style="display:none;">
+						<p id="selected-file" class="center-align small grey-text" style="margin-top:8px;">No file selected</p>
+					</div>
+
+					<div class="input-field" style="margin-top:18px;">
+						<textarea id="job_description" name="job_description" class="materialize-textarea" rows="6" placeholder="Paste the job description here..."></textarea>
+						<label for="job_description">Job Description</label>
+					</div>
+
+					<div class="right-align" style="margin-top:8px;">
+						<button type="submit" class="waves-effect waves-light btn blue">Match Resume</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Results Section -->
+<div class="row">
+	<div class="col s12 m8 offset-m2" id="results-panel" style="display:none;">
+		<div class="card">
+			<div class="card-content">
+				<div class="row valign-wrapper">
+					<div class="col s12 m4 center">
+						<!-- Circular percentage indicator (SVG) -->
+						<div id="percent-ring" style="width:140px;height:140px;margin:auto;"></div>
+						<h6 class="grey-text">Match Percentage</h6>
+					</div>
+					<div class="col s12 m8">
+						<h5 id="match-summary">Summary</h5>
+						<p id="summary-text" class="grey-text text-darken-1">—</p>
+
+						<div style="margin-top:12px;">
+							<h6>Common Keywords</h6>
+							<div id="common-keywords" class="keyword-list"></div>
+						</div>
+
+						<div style="margin-top:12px;">
+							<h6>Missing Keywords</h6>
+							<div id="missing-keywords" class="keyword-list"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}AI Resume Matcher{% endblock %}</title>
+
+    <!-- Materialize CSS (CDN) -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+
+    <!-- App styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+<body class="grey lighten-4">
+
+    <!-- Top App Bar -->
+    <header>
+        <nav class="white z-depth-1">
+            <div class="nav-wrapper container">
+                <a href="{{ url_for('index') }}" class="brand-logo black-text" style="display:flex;align-items:center;">
+                    <!-- small AI logo (inline SVG) -->
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:8px;">
+                        <circle cx="12" cy="12" r="10" fill="#1976D2"/>
+                        <path d="M7 12h10M12 7v10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span style="font-weight:600;">AI Resume Matcher</span>
+                </a>
+                <ul id="nav-mobile" class="right">
+                    <!-- future nav items -->
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="margin-top:32px; margin-bottom:48px;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="page-footer white">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 center">
+                    <span class="black-text">© 2025 AI Resume Matcher</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Materialize JS (CDN) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <!-- App JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
